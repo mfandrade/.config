@@ -15,11 +15,6 @@ abbr l eza -l
 abbr ls eza
 abbr la eza -a
 abbr l1 eza -1
-abbr t eza -T -L 2
-abbr t1 eza -T -L 1
-abbr t2 eza -T -L 2
-abbr t3 eza -T -L 3
-abbr t4 eza -T -L 4
 abbr md mkdir
 abbr rd rmdir
 abbr c z
@@ -33,6 +28,12 @@ abbr rg rg -.
 
 # tree
 abbr tree exa --tree --level=2 --git-ignore
+abbr t exa -T
+abbr t0 eza -T -L 1
+abbr t1 eza -T -L 2
+abbr t2 eza -T -L 3
+abbr t3 eza -T -L 4
+abbr t4 eza -T -L 5
 
 # bat
 abbr cat bat -n

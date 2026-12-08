@@ -87,10 +87,24 @@ function mkcd
 end
 
 # tmux
-abbr tt tmux
-abbr tl tmux list-sessions
-abbr tt tmux new-session
-abbr ta tmux attach-session
+function tt --description 'Attach to tmux session or create one without nesting'
+    if set -q TMUX
+        return 0
+    end
+
+    if test (count $argv) -gt 0
+        set -l session_name $argv[1]
+        tmux new-session -A -s "$session_name"
+        return $status
+    end
+
+    if tmux list-sessions >/dev/null 2>&1
+        tmux attach
+        return $status
+    end
+
+    tmux new-session
+end
 
 # git
 function load_git_shell_aliases
@@ -152,5 +166,5 @@ abbr sagr 'sudo apt-get remove --autoremove'
 abbr sagp 'sudo apt-get purge --autoremove'
 abbr safs 'sudo apt-file search'
 
-# wezterm 
+# wezterm
 alias wezterm='flatpak run org.wezfurlong.wezterm'

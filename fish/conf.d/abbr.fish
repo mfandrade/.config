@@ -7,11 +7,11 @@ abbr -a ... 'cd ../..'
 abbr -a .... 'cd ../../..'
 abbr -a ..... 'cd ../../../..'
 abbr -a ...... 'cd ../../../../..'
-# Nota: mantido '..' repetido (padrão zsh/fish), mas os numerados continuam úteis:
 abbr -a 2.. 'cd ../..'
 abbr -a 3.. 'cd ../../..'
 abbr -a 4.. 'cd ../../../..'
 abbr -a 5.. 'cd ../../../../..'
+abbr -a 6.. 'cd ../../../../../..'
 
 abbr -a md 'mkdir -pv'
 abbr -a rd 'rmdir'
@@ -24,8 +24,6 @@ abbr -a ci 'zi'
 # UTILITÁRIOS DO DIA A DIA (Modern Unix)
 # ==============================================================================
 abbr -a v 'nvim'
-# abbr -a s 'session.sh'
-abbr -a p 'pass'
 abbr -a lg 'lazygit'
 abbr -a ffp 'firefoxpwa'
 
@@ -46,8 +44,9 @@ abbr -a t4 'eza -T -L 4 --git-ignore'
 abbr -a t5 'eza -T -L 5 --git-ignore'
 
 # Leitura & Busca (bat, fd, rg)
-abbr -a cat 'bat'
+abbr -a cat 'bat -p'
 abbr -a catn 'bat -n'
+abbr -a plain 'cat'
 abbr -a fd 'fd -HI'
 abbr -a rg 'rg -.'
 
@@ -57,7 +56,8 @@ abbr -a rg 'rg -.'
 abbr -a g 'git'
 
 # Status, Diff & Log
-abbr -a gst 'git status -sb'
+abbr -a gst 'git status -s'
+abbr -a gstiu 'git status --ignored=matching --untracked-files=all'
 abbr -a gd 'git diff'
 abbr -a gds 'git diff --staged'
 abbr -a glg 'git log --oneline --graph --decorate -n 20'
@@ -65,6 +65,7 @@ abbr -a glga 'git log --oneline --graph --decorate --all -n 20'
 
 # Add & Commit
 abbr -a ga 'git add'
+abbr -a ga. 'git add .'
 abbr -a gaa 'git add --all'
 abbr -a gap 'git add --patch'
 abbr -a gc 'git commit -v'
@@ -87,6 +88,7 @@ abbr -a gswc 'git switch -c'
 abbr -a gf 'git fetch --all --prune'
 abbr -a gl 'git pull --rebase'
 abbr -a gp 'git push'
+abbr -a gpom 'git push origin main'
 abbr -a gpf 'git push --force-with-lease'
 abbr -a gpsup 'git push --set-upstream origin (git branch --show-current)'
 abbr -a gr 'git remote -v'
@@ -195,9 +197,4 @@ abbr -a sagr 'sudo apt autoremove --purge'
 abbr -a sagp 'sudo apt purge --autoremove'
 abbr -a sags 'apt search'
 abbr -a safs 'apt-file search'
-
-# ==============================================================================
-# FLATPAK / APPS
-# ==============================================================================
-abbr -a wezterm 'flatpak run org.wezfurlong.wezterm'
 

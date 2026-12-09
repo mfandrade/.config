@@ -34,14 +34,17 @@ confirm-close-surface = false
 
 # essentials
 keybind = clear
+copy-on-select = clipboard
 keybind = ctrl+shift+c=copy_to_clipboard
 keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+j=unbind
+# normals
 keybind = ctrl+shift+comma=reload_config
 keybind = ctrl+equal=increase_font_size:1
 keybind = ctrl+minus=decrease_font_size:1
 keybind = ctrl+0=reset_font_size
 
-# splits 
+# splits
 keybind = ctrl+alt+backslash=new_split:right
 keybind = ctrl+alt+minus=new_split:down
 keybind = ctrl+alt+equal=equalize_splits

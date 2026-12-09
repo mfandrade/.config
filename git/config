@@ -53,14 +53,17 @@
   st = status -s
   br = branch
   d = diff
+  co = checkout
+  ;
   discard = restore --
   unstage = restore --staged
   uncommit = reset --soft HEAD~1
   amend = commit --amend
+  ;
   graph = log --graph --all --pretty=format:'%C(yellow)%h %C(cyan)%an  %C(black)%ar%C(auto)  %D%n%s%n'
   hist = log --pretty=format:'%C(yellow)%h%C(reset)%C(magenta)%d %C(white)%s %C(blue)[%al]  %C(black)%ar%C(reset)'
   last = log --pretty=format:'%C(yellow)%h%C(reset)%C(magenta)%d %C(white)%s %C(blue)[%al]  %C(black)%ar%C(reset)' -1 --stat
-  ls = "!git log --pretty=format:'%h | %as | %al | %s%d' --reverse | sed 's/\\([a-zA-Z ]*:\\)[[:space:]]*[^[:alnum:][:space:]]\\{1,\\}[[:space:]]*/\\1 /g'"
+  ; ls = "!git log --pretty=format:'%h | %as | %al | %s%d' --reverse | sed 's/\\([a-zA-Z ]*:\\)[[:space:]]*[^[:alnum:][:space:]]\\{1,\\}[[:space:]]*/\\1 /g'"
   ; copy = "!f() { git restore --source=\"$2\" -- \"$1\"; }; f"
 
 [pull]

@@ -9,6 +9,4 @@ if status is-interactive
     set -gx MANROFFOPT -c
 
     set -g theme_date_format "+%H:%M:%S.%3N"
-
-    # fish_vi_key_bindings
 end

@@ -83,7 +83,7 @@ main() {
         if [ -n "$_valid_roots" ]; then
             # fzf selection - provide a header with the query
             # User selects a directory, we'll use its basename as session name
-            selected_path=$(find $_valid_roots -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sed "s|^$HOME|~|" | fzf --header="Select Session Directory" --query="${1:-}")
+            selected_path=$(find $_valid_roots -mindepth 1 -maxdepth 1 -type d -not -name '.*' 2>/dev/null | sed "s|^$HOME|~|" | fzf --header="Select Session Directory" --query="${1:-}")
             if [ -n "$selected_path" ]; then
                 session_name=$(basename "$selected_path" | sed 's/[^[:alnum:]_-]/_/g') # Use basename for fzf selections
             fi

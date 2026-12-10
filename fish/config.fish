@@ -10,5 +10,5 @@ if status is-interactive
 
     set -g theme_date_format "+%H:%M:%S.%3N"
 
-    fish_vi_key_bindings
+    # fish_vi_key_bindings
 end

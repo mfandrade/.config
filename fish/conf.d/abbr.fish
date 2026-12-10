@@ -7,6 +7,7 @@ abbr -a ... 'cd ../..'
 abbr -a .... 'cd ../../..'
 abbr -a ..... 'cd ../../../..'
 abbr -a ...... 'cd ../../../../..'
+abbr -a 1.. 'cd ..'
 abbr -a 2.. 'cd ../..'
 abbr -a 3.. 'cd ../../..'
 abbr -a 4.. 'cd ../../../..'
@@ -18,6 +19,7 @@ abbr -a rd 'rmdir'
 
 # Zoxide (mantém 'cd' nativo intacto para evitar surpresas)
 abbr -a c 'z'
+abbr -a vf 'z' # similar position than cd
 abbr -a ci 'zi'
 
 # ==============================================================================
@@ -26,6 +28,7 @@ abbr -a ci 'zi'
 abbr -a v 'nvim'
 abbr -a lg 'lazygit'
 abbr -a ffp 'firefoxpwa'
+abbr -a ged 'gnome-text-editor'
 
 # Listagem (eza) — padrão community fish-eza
 abbr -a ls 'eza --group-directories-first'
@@ -44,9 +47,10 @@ abbr -a t4 'eza -T -L 4 --git-ignore'
 abbr -a t5 'eza -T -L 5 --git-ignore'
 
 # Leitura & Busca (bat, fd, rg)
+abbr -a txt 'cat'
+abbr -a plain 'cat -v'
 abbr -a cat 'bat -p'
 abbr -a catn 'bat -n'
-abbr -a plain 'cat'
 abbr -a fd 'fd -HI'
 abbr -a rg 'rg -.'
 
@@ -54,52 +58,53 @@ abbr -a rg 'rg -.'
 # GIT (Padrão Oh My Zsh / plugin git para Fish)
 # ==============================================================================
 abbr -a g 'git'
+abbr -a 'g?' 'git help'
 
 # Status, Diff & Log
 abbr -a gst 'git status -s'
 abbr -a gsti 'git status --ignored=matching'
 abbr -a gd 'git diff'
 abbr -a gds 'git diff --staged'
-abbr -a glg 'git log --oneline --graph --decorate -20'
-abbr -a glga 'git log --oneline --graph --decorate --all -20'
+abbr -a glg 'git log --graph ---oneline -decorate -20'
+abbr -a glga 'git log --graph ---oneline -decorate --all -20'
 
 # Add & Commit
 abbr -a ga 'git add'
-abbr -a ga. 'git add .'
 abbr -a gaa 'git add --all'
 abbr -a gap 'git add --patch'
 abbr -a gc 'git commit -v'
-abbr -a gcm 'git commit --message '
-abbr -a gcam 'git commit --all --message '
+abbr -a gcm 'git commit -m'
+abbr -a gcam 'git commit -am'
 abbr -a gca! 'git commit -v --amend'
 abbr -a gcane! 'git commit -v --amend --no-edit'
-abbr -a gcara! 'git commit -v --amend --reset-author '
+abbr -a gcara! 'git commit -v --amend --reset-author'
 
 # Branch, Checkout & Switch
 abbr -a gbr 'git branch'
 abbr -a gbra 'git branch -a'
 abbr -a gbrd 'git branch -d'
 abbr -a gbrD 'git branch -D'
+abbr -a gbrm 'git branch -m'
 abbr -a gco 'git checkout'
 abbr -a gcof 'git checkout -f'
-abbr -a gcomain 'git checkout main'
+abbr -a gcomain 'git switch main'
+abbr -a gcodevel 'git switch devel'
 abbr -a gcob 'git checkout -b'
 abbr -a gsw 'git switch'
 abbr -a gswc 'git switch -c'
 
 # Fetch, Pull, Push & Remote
-abbr -a gf 'git fetch --all --prune'
-# abbr -a gl 'git pull --rebase'
-# abbr -a gp 'git push'
-abbr -a gpom 'git push origin main'
-abbr -a gpf 'git push --force-with-lease'
-abbr -a gpsup 'git push --set-upstream origin (git branch --show-current)'
-abbr -a gr 'git remote -v'
-abbr -a gra 'git remote add'
-abbr -a grrm 'git remote rm'
+abbr -a gfe 'git fetch --all --prune'
+abbr -a gp 'git pull --rebase'
+abbr -a gP 'git push'
+abbr -a gPf 'git push --force-with-lease'
+abbr -a gPu 'git push --set-upstream origin (git branch --show-current)'
+abbr -a grem 'git remote --verbose'
+abbr -a grema 'git remote add'
+abbr -a gremrm 'git remote rm'
 
 # Rebase, Merge, Stash & Reset
-abbr -a gm 'git merge'
+abbr -a gme 'git merge'
 abbr -a grb 'git rebase'
 abbr -a grbi 'git rebase --interactive'
 abbr -a grbc 'git rebase --continue'
@@ -107,9 +112,9 @@ abbr -a grba 'git rebase --abort'
 abbr -a gxpu 'git stash push'
 abbr -a gxpo 'git stash pop'
 abbr -a gxl 'git stash list'
+abbr -a gxx 'git stash drop'
 abbr -a grh 'git reset HEAD'
 abbr -a grhh 'git reset --hard HEAD'
-abbr -a gclean 'git clean -fd'
 
 # ==============================================================================
 # DOCKER & DOCKER COMPOSE (Padrão iniciais por recurso)

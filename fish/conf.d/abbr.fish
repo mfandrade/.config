@@ -18,8 +18,7 @@ abbr -a md 'mkdir -pv'
 abbr -a rd 'rmdir'
 
 # Zoxide (mantém 'cd' nativo intacto para evitar surpresas)
-abbr -a c 'z'
-abbr -a vf 'z' # similar position than cd
+alias zd 'z'
 abbr -a ci 'zi'
 
 # ==============================================================================

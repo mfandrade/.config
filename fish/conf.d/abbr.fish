@@ -31,9 +31,9 @@ abbr -a ged 'gnome-text-editor'
 
 # Listagem (eza) — padrão community fish-eza
 abbr -a ls 'eza --group-directories-first'
-abbr -a l 'eza -lh --group-directories-first --git'
-abbr -a ll 'eza -lh --group-directories-first --git'
-abbr -a la 'eza -lah --group-directories-first --git'
+abbr -a l 'eza -l --group-directories-first --git'
+abbr -a ll 'eza -l --group-directories-first --git'
+abbr -a la 'eza -la --group-directories-first --git'
 abbr -a l1 'eza -1 --group-directories-first'
 
 # Árvore (eza) — índices alinhados com o parâmetro -L

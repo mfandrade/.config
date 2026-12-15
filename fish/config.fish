@@ -9,4 +9,6 @@ if status is-interactive
     set -gx MANROFFOPT -c
 
     set -g theme_date_format "+%H:%M:%S.%3N"
+
+    fzf_configure_bindings
 end

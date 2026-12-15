@@ -24,7 +24,7 @@ abbr -a v 'nvim'
 abbr -a lg 'lazygit'
 abbr -a ffp 'firefoxpwa'
 abbr -a ged 'gnome-text-editor'
-abbr -a tms 'tmux-sessionizer'
+abbr -a s 'tmux-sessionizer'
 
 # Listagem (eza) — padrão community fish-eza
 abbr -a ls 'eza --group-directories-first'

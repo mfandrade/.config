@@ -5,11 +5,11 @@ CONFIG_FILE="$TMUX_DIR/sessionizer.conf"
 PANE_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/sessionizer"
 PANE_CACHE_FILE="$PANE_CACHE_DIR/panes.cache"
 # fork from ThePrimeagen's tmux-sessionizer
-VERSION="1.0.0"
+VERSION="1.3.0"
 
 # config file example
 # ------------------------
-# # file: ~/.config/tmux/tmux-sessionizer.conf
+# # file: ~/.config/tmux/sessionizer.conf
 # # If set this override the default TS_SEARCH_PATHS (~/ ~/personal ~/personal/dev/env/.config)
 # TS_SEARCH_PATHS=(~/)
 # # If set this add additional search paths to the default TS_SEARCH_PATHS
@@ -17,6 +17,9 @@ VERSION="1.0.0"
 # TS_EXTRA_SEARCH_PATHS=(~/ghq:3 ~/Git:3 ~/.config:2)
 # # if set this override the TS_MAX_DEPTH (1)
 # TS_MAX_DEPTH=2
+# # Base directory used when cloning a GitHub repo or creating a new folder on the fly
+# TS_CLONE_DIR=~/src
+#
 # This is not meant to override .tmux-sessionizer.  At first i thought this
 # would be a good command, but i don't think its ackshually what i want.
 #
@@ -29,8 +32,8 @@ VERSION="1.0.0"
 # tmux-sessionizer -w 0 will execute the first command in window -t 69.
 # TS_SESSION_COMMANDS=(<cmd1> <cmd2>)
 #
-# TS_LOG=true # will write logs to ~/.local/share/tmux-sessionizer/tmux-sessionizer.logs
-# TS_LOG_FILE=<file> # will write logs to <file> Defaults to ~/.local/share/tmux-sessionizer/tmux-sessionizer.logs
+# TS_LOG=true # will write logs to ~/.local/share/sessionizer/sessionizer.logs
+# TS_LOG_FILE=<file> # will write logs to <file> Defaults to ~/.local/share/sessionizer/sessionizer.logs
 # ------------------------
 
 if [[ -f "$CONFIG_FILE" ]]; then
@@ -140,7 +143,7 @@ switch_to() {
 }
 
 has_session() {
-    tmux list-sessions | grep -q "^$1:"
+    tmux has-session -t "=$1" 2>/dev/null
 }
 
 hydrate() {
@@ -243,17 +246,113 @@ scan_entries() {
     done
 }
 
+expand_tilde() {
+    local path="$1"
+    if [[ "$path" == "~" ]]; then
+        printf '%s\n' "${HOME%/}"
+    elif [[ "$path" == "~/"* ]]; then
+        printf '%s\n' "${HOME%/}/${path#\~/}"
+    else
+        printf '%s\n' "$path"
+    fi
+}
+
+resolve_clone_dir() {
+    local base_dir="${TS_CLONE_DIR:-}"
+    if [[ -z "$base_dir" ]]; then
+        if [[ -d "$HOME/src" ]]; then
+            base_dir="$HOME/src"
+        else
+            base_dir="${TS_SEARCH_PATHS[0]%%:*}"
+        fi
+    fi
+
+    base_dir=$(expand_tilde "$base_dir")
+    printf '%s\n' "${base_dir%/}"
+}
+
+handle_new_target() {
+    local input="$1"
+    local base_dir
+    base_dir=$(resolve_clone_dir)
+    mkdir -p "$base_dir"
+
+    # GitHub HTTPS, SSH, or shorthand URL (github.com/owner/repo)
+    if [[ "$input" =~ ^(https?://github\.com/|git@github\.com:|github\.com/)([^/]+)/([^/]+?)(/|\.git)?$ ]]; then
+        local prefix="${BASH_REMATCH[1]}"
+        local default_name="${BASH_REMATCH[3]}"
+        local repo_url="${input%/}"
+        local target_name=""
+
+        if [[ "$prefix" == "github.com/" ]]; then
+            repo_url="https://${repo_url}"
+        fi
+
+        printf 'Cloning GitHub repository in %s\n' "$base_dir" >/dev/tty
+        read -rp "Folder name [${default_name}]: " target_name </dev/tty
+        target_name="${target_name:-$default_name}"
+
+        local target_path="${base_dir}/${target_name}"
+        if [[ -d "$target_path" ]]; then
+            printf 'There is already a %s folder. Opening it as a session...\n' "$target_path" >/dev/tty
+        else
+            if ! git clone "$repo_url" "$target_path" </dev/tty; then
+                echo "Error while cloning $repo_url" >/dev/tty
+                exit 1
+            fi
+        fi
+
+        selected="$target_path"
+    else
+        # Plain name or path: offer to create a new directory
+        local target_path
+        if [[ "$input" == "~" || "$input" == "~/"* || "$input" == /* ]]; then
+            target_path=$(expand_tilde "$input")
+        else
+            target_path="${base_dir}/${input}"
+        fi
+
+        local confirm=""
+        read -rp "Create new folder '${target_path}'? [Y/n]: " confirm </dev/tty
+        case "$confirm" in
+            [nN]|[nN][oO])
+                exit 0
+                ;;
+            *)
+                mkdir -p "$target_path"
+                selected="$target_path"
+                ;;
+        esac
+    fi
+}
+
 # utility function to find directories
+TMUX_ICON=$'\uebc8' # 
+DIR_ICON=$'\uf4d4'  # 
+
+format_dir() {
+    local dir="$1"
+    local home="${HOME%/}"
+
+    if [[ "$dir" == "$home" ]]; then
+        dir="~"
+    elif [[ "$dir" == "$home/"* ]]; then
+        dir="~/${dir#"$home/"}"
+    fi
+
+    printf '%s %s\n' "$DIR_ICON" "$dir"
+}
+
 find_dirs() {
     # list TMUX sessions
     if [[ -n "${TMUX}" ]]; then
         current_session=$(tmux display-message -p '#S')
-        tmux list-sessions -F "[TMUX] #{session_name}" 2>/dev/null | grep -vFx "[TMUX] $current_session"
+        tmux list-sessions -F "${TMUX_ICON} [#{session_name}]" 2>/dev/null | grep -Fxv "${TMUX_ICON} [${current_session}]"
     else
-        tmux list-sessions -F "[TMUX] #{session_name}" 2>/dev/null
+        tmux list-sessions -F "${TMUX_ICON} [#{session_name}]" 2>/dev/null
     fi
 
-    local entry path depth effective_depth
+    local entry path depth effective_depth dir
 
     # TS_SEARCH_PATHS: default depth is TS_MAX_DEPTH or 1
     for entry in "${TS_SEARCH_PATHS[@]}"; do
@@ -269,9 +368,11 @@ find_dirs() {
         effective_depth="${depth:-${TS_MAX_DEPTH:-1}}"
 
         if [[ "$effective_depth" -eq 0 ]]; then
-            printf '%s\n' "$path"
+            format_dir "$path"
         else
-            find "$path" -mindepth 1 -maxdepth "$effective_depth" -path '*/.git' -prune -o -type d -print 2>/dev/null
+            while IFS= read -r dir; do
+                format_dir "$dir"
+            done < <(find "$path" -mindepth 1 -maxdepth "$effective_depth" -path '*/.git' -prune -o -type d -print 2>/dev/null)
         fi
     done
 
@@ -290,9 +391,11 @@ find_dirs() {
             effective_depth="${depth:-0}"
 
             if [[ "$effective_depth" -eq 0 ]]; then
-                printf '%s\n' "$path"
+                format_dir "$path"
             else
-                find "$path" -mindepth 1 -maxdepth "$effective_depth" -path '*/.git' -prune -o -type d -print 2>/dev/null
+                while IFS= read -r dir; do
+                    format_dir "$dir"
+                done < <(find "$path" -mindepth 1 -maxdepth "$effective_depth" -path '*/.git' -prune -o -type d -print 2>/dev/null)
             fi
         done
     fi
@@ -365,23 +468,43 @@ handle_split_session_cmd() {
     fi
 }
 
+is_new_input=false
+
 if [[ ! -z $session_cmd ]]; then
     handle_session_cmd
 elif [[ ! -z $user_selected ]]; then
-    selected="$user_selected"
+    selected=$(expand_tilde "$user_selected")
+    [[ -d "$selected" ]] || is_new_input=true
 else
-    selected=$(find_dirs | fzf)
+    mapfile -t fzf_out < <(find_dirs | fzf --print-query)
+    query="${fzf_out[0]}"
+    match="${fzf_out[1]}"
+
+    if [[ -n "$match" ]]; then
+        selected="$match"
+    elif [[ -n "$query" ]]; then
+        selected="$query"
+        is_new_input=true
+    else
+        exit 0
+    fi
 fi
 
 if [[ -z $selected ]]; then
     exit 0
 fi
 
-if [[ "$selected" =~ ^\[TMUX\]\ (.+)$ ]]; then
-    selected="${BASH_REMATCH[1]}"
+if [[ "$selected" =~ ^${TMUX_ICON}\ \[(.+)\]$ ]]; then
+    selected_name="${BASH_REMATCH[1]}"
+else
+    if [[ "$is_new_input" == true ]]; then
+        handle_new_target "$selected"
+    else
+        selected="${selected#"${DIR_ICON} "}"
+        selected=$(expand_tilde "$selected")
+    fi
+    selected_name=$(basename "$selected" | tr . _)
 fi
-
-selected_name=$(basename "$selected" | tr . _)
 
 if ! is_tmux_running; then
     tmux new-session -ds "$selected_name" -c "$selected"

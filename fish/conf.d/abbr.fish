@@ -46,8 +46,8 @@ abbr -a t5 'eza -T -L 5 --git-ignore'
 
 # Leitura & Busca (bat, fd, rg)
 abbr -a txt 'cat'
-abbr -a plain 'cat -v'
 abbr -a cat 'bat -p'
+abbr -a catv 'cat -v'
 abbr -a catn 'bat -n'
 abbr -a fd 'fd -HI'
 abbr -a rg 'rg -.'

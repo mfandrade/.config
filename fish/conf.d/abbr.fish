@@ -15,7 +15,9 @@ abbr -a rd 'rmdir'
 
 # Zoxide (mantém 'cd' nativo intacto para evitar surpresas)
 alias zd 'z'
+alias sd 'z'
 abbr -a ci 'zi'
+abbr -a si 'zi'
 
 # ==============================================================================
 # UTILITÁRIOS DO DIA A DIA (Modern Unix)

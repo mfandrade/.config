@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+readonly VIMGOLF_KEY="6b60704f4a21ca4ff4533ec37a732d82"
+
+if [[ "${1:-}" == "put" ]]; then
+  shift
+fi
+
+if [[ $# -ne 1 || -z "${1:-}" ]]; then
+  echo "Usage: $(basename "$0") [put] <challenge_ID>" >&2
+  exit 1
+fi
+
+exec podman run --rm -it \
+  -e "key=${VIMGOLF_KEY}" \
+  docker.io/hettomei/vimgolf "$1"

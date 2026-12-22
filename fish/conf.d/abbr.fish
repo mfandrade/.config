@@ -186,6 +186,7 @@ abbr -a asdfset 'asdf set --home'
 # NODE / NPM
 # ==============================================================================
 abbr -a ni 'npm install'
+abbr -a nig 'npm install -g'
 abbr -a nid 'npm install -D'
 abbr -a ns 'npm start'
 abbr -a nt 'npm test'

@@ -37,12 +37,12 @@ abbr -a l1 'eza -1 --group-directories-first'
 
 # Árvore (eza) — índices alinhados com o parâmetro -L
 abbr -a tree 'eza --tree --level=2 --git-ignore'
-abbr -a t 'eza -T --git-ignore'
-abbr -a t1 'eza -T -L 1 --git-ignore'
-abbr -a t2 'eza -T -L 2 --git-ignore'
-abbr -a t3 'eza -T -L 3 --git-ignore'
-abbr -a t4 'eza -T -L 4 --git-ignore'
-abbr -a t5 'eza -T -L 5 --git-ignore'
+abbr -a t 'eza -T'
+abbr -a t1 'eza -T -L 1'
+abbr -a t2 'eza -T -L 2'
+abbr -a t3 'eza -T -L 3'
+abbr -a t4 'eza -T -L 4'
+abbr -a t5 'eza -T -L 5'
 
 # Leitura & Busca (bat, fd, rg)
 abbr -a txt 'cat'

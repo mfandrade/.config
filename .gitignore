@@ -9,8 +9,8 @@
 !gnome-initial-setup-done
 !user-dirs.dirs
 
-!bin/
-!bin/**
+# !bin/
+# !bin/**
 
 !alacritty/
 !alacritty/**
